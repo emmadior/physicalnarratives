@@ -40,7 +40,7 @@ import { useSelectionUiStore } from "~/stores/selectionUi";
 const MENU_ITEMS = [
   { to: "/", label: "Islands" },
   { to: "/index", label: "Index" },
-  { to: "/info", label: "Info" },
+  { to: "/forthcoming", label: "Forthcoming" },
   { to: "/contact", label: "Contact" },
 ];
 const MENU_CLOSE_MS = 400;
@@ -312,7 +312,7 @@ strong {
   z-index: 20;
   top: 20px;
   right: 20px;
-  width: 59px;
+  width: 83px;
 }
 
 .menu__toggle {

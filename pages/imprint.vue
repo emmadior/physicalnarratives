@@ -18,7 +18,7 @@
           <p>
             For inquiries about this site or privacy matters, please use the
             contact details published on the
-            <NuxtLink to="/info">Info</NuxtLink> page or other public
+            <NuxtLink to="/contact">Contact</NuxtLink> page or other public
             professional channels associated with Emma Portner.
           </p>
         </section>

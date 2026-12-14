@@ -1,6 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
-  devtools: { enabled: false },
+  devtools: { enabled: true },
 
   modules: ["@pinia/nuxt"],
 
@@ -53,11 +53,17 @@ export default defineNuxtConfig({
         { property: "og:title", content: "Emma Portner - Islands" },
         { property: "og:description", content: "Physical Narratives" },
         { property: "og:image", content: "https://emmaportner.com/share.png" },
-        { property: "og:image:secure_url", content: "https://emmaportner.com/share.png" },
+        {
+          property: "og:image:secure_url",
+          content: "https://emmaportner.com/share.png",
+        },
         { property: "og:image:type", content: "image/png" },
         { property: "og:image:width", content: "3456" },
         { property: "og:image:height", content: "1914" },
-        { property: "og:image:alt", content: "Emma Portner — Physical Narratives" },
+        {
+          property: "og:image:alt",
+          content: "Emma Portner — Physical Narratives",
+        },
         // Twitter / X
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: "Emma Portner - Islands" },
