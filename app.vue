@@ -1,5 +1,5 @@
 <template>
-  <div class="app">
+  <div class="app" :class="{ 'app--menu-open': menuOpen }">
     <div class="loader">
 
     </div>

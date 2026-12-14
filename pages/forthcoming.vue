@@ -10,16 +10,13 @@
         </button>
         <span class="index-table__col index-table__col--category">Category</span>
         <span class="index-table__col index-table__col--title">Title</span>
-        <span class="index-table__col index-table__col--place">Place</span>
-        <button
-          type="button"
-          class="index-table__filter"
-          :class="{ 'index-table__filter--active': emmaDancingOnly }"
-          :aria-pressed="emmaDancingOnly"
-          @click="emmaDancingOnly = !emmaDancingOnly"
-        >
-          Is Emma dancing
-        </button>
+        <span class="index-table__col index-table__col--place">
+          <span class="index-table__place-label">Place</span>
+          <button type="button" class="index-table__filter" :class="{ 'index-table__filter--active': emmaDancingOnly }"
+            :aria-pressed="emmaDancingOnly" @click="emmaDancingOnly = !emmaDancingOnly">
+            Is Emma dancing
+          </button>
+        </span>
       </div>
 
       <div v-for="entry in sortedEntries" :key="entry._id" class="index-row" :class="{
@@ -165,13 +162,13 @@ onUnmounted(() => {
 }
 
 .index-table__col--place {
-  grid-column: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5em;
 }
 
 .index-table__filter {
-  grid-column: 4;
-  grid-row: 1;
-  justify-self: end;
   margin: 0;
   padding: 0;
   border: none;
@@ -182,6 +179,7 @@ onUnmounted(() => {
   user-select: none;
   -webkit-user-select: none;
   opacity: 0.3;
+  transition: opacity 0.35s ease;
 }
 
 .index-table__filter--active {
@@ -342,14 +340,18 @@ onUnmounted(() => {
     grid-row: 1;
   }
 
-  .index-table__col--category,
-  .index-table__col--place {
+  .index-table__col--category {
     display: none;
   }
 
-  .index-table__filter {
+  .index-table__col--place {
     grid-column: 3;
     grid-row: 1;
+    justify-content: flex-end;
+  }
+
+  .index-table__place-label {
+    display: none;
   }
 
   .index-row__main {
@@ -392,5 +394,10 @@ body.index-route {
 body.index-route .app {
   height: auto;
   min-height: 100%;
+}
+
+.app--menu-open .forthcoming-page .index-table__filter {
+  opacity: 0;
+  pointer-events: none;
 }
 </style>
